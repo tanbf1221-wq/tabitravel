@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport fit=cover is essential for full-screen iOS apps -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Tabi Log</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#F7F4EB" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tabi Log" />
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2060/2060284.png" />
+
+    <!-- Tailwind CSS (CDN for simplicity in some envs, but recommended to use PostCSS in real build) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: '#F7F4EB',
+              ink: '#4A4A4A',
+              primary: '#7DA0C4', // Soft Blue (Was #8B9D77)
+              secondary: '#D4A373', // Light Wood
+              accent: '#DCE8F2', // Pale Blue (Was #E9EDC9)
+              surface: '#FFFFFF',
+              'soft-shadow': '#B4C6D6', // Blue Shadow (Was #CCD5AE)
+            },
+            fontFamily: {
+              sans: ['Quicksand', 'sans-serif'],
+            },
+            boxShadow: {
+              'soft': '4px 4px 0px #B4C6D6',
+              'soft-hover': '2px 2px 0px #B4C6D6',
+              'inner-soft': 'inset 2px 2px 4px rgba(0,0,0,0.05)',
+            },
+            backgroundImage: {
+              'paper-pattern': "radial-gradient(#B4C6D6 1px, transparent 1px)",
+            },
+            backgroundSize: {
+              'paper-pattern': '20px 20px',
+            },
+            keyframes: {
+              'bounce-in': {
+                '0%': { transform: 'scale(0.95)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              'slide-up': {
+                '0%': { transform: 'translateY(100%)' },
+                '100%': { transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'bounce-in': 'bounce-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'slide-up': 'slide-up 0.3s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F7F4EB;
+        color: #4A4A4A;
+        font-family: 'Quicksand', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* iOS Safe Area Utilities */
+      .pt-safe { padding-top: env(safe-area-inset-top); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+      .h-safe-top { height: env(safe-area-inset-top); }
+      .pb-safe-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 80px); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "firebase/": "https://esm.sh/firebase@^12.6.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((reg) => console.log('SW registered'))
+            .catch((err) => console.log('SW failed', err));
+        });
+      }
+    </script>
+  </body>
+</html>

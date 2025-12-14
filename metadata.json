@@ -1,0 +1,7 @@
+{
+  "name": "Tabi Log - 旅遊手帳",
+  "description": "一個溫馨日系風格的團體旅遊規劃 App，擁有動物森友會的美學風格。",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
